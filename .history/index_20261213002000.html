@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>冪（べき）| 直線的な成長を、超えていけ。</title>
+  <meta name="description" content="指数関数的な成長（冪乗）と絶対的な信頼性（冪等性）を掲げるクリエイティブ＆ITエンジニアグループ「冪（べき）」。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-washi: #f7f6f2;
+      --bg-pure: #ffffff;
+      --bg-stone: #eeece6;
+      --bg-sumi: #111316;
+      --bg-sumi-card: #1a1d22;
+
+      --text-ink: #111315;
+      --text-sub: #5c6066;
+      --text-on-sumi: #f5f5f3;
+      --text-on-sumi-sub: #9ea3ab;
+
+      --accent-ai: #16428c;
+      --accent-ai-light: #2557ad;
+      --accent-ai-soft: rgba(22, 66, 140, 0.07);
+      --accent-shu: #b83a2b;
+
+      --border-light: rgba(17, 19, 21, 0.08);
+      --border-strong: rgba(17, 19, 21, 0.16);
+      --border-sumi: rgba(255, 255, 255, 0.11);
+
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-card: 0 4px 24px -4px rgba(17, 19, 21, 0.05);
+      --shadow-hover: 0 18px 40px -8px rgba(17, 19, 21, 0.1);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-washi);
+      color: var(--text-ink);
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mincho { font-family: 'Shippori Mincho', serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ヘッダー（Apple風すりガラス） */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(247, 246, 242, 0.8);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 130;
+    }
+    .brand-logo {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+    .brand-title {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .brand-name {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+    .brand-en {
+      font-size: 0.66rem;
+      color: var(--text-sub);
+      letter-spacing: 0.2em;
+      font-weight: 600;
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+    nav a {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-sub);
+      transition: all 0.25s var(--ease);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    nav a:hover { color: var(--text-ink); background: rgba(17, 19, 21, 0.05); }
+    nav a.active { color: var(--text-ink); font-weight: 700; background: rgba(17, 19, 21, 0.07); }
+    nav a.nav-cta {
+      background: var(--text-ink);
+      color: #fff;
+      margin-left: 8px;
+      padding: 8px 18px;
+    }
+    nav a.nav-cta:hover { background: var(--accent-ai); color: #fff; }
+    nav a.nav-staff {
+      font-size: 0.8rem;
+      border: 1px solid var(--border-light);
+    }
+
+    /* ハンバーガーボタン */
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--text-ink);
+      cursor: pointer;
+      z-index: 130;
+    }
+
+    /* 色なしモノクロ線画ピクトグラム */
+    .picto {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .picto-sm { width: 15px; height: 15px; stroke-width: 1.8; }
+    .picto-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-washi);
+      border: 1px solid var(--border-light);
+      color: var(--text-ink);
+      margin-bottom: 16px;
+    }
+    .sumi-picto-box {
+      background: rgba(255,255,255,0.06);
+      border-color: var(--border-sumi);
+      color: var(--text-on-sumi);
+    }
+
+    /* ページ遷移 & スクロールアニメーション */
+    main { flex: 1; }
+    .page-view { display: none; padding-bottom: 84px; }
+    .page-view.active { display: block; animation: pageFade 0.42s var(--ease) forwards; }
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* セクション余白 */
+    .section { padding: 88px 0; }
+    .section-sm { padding: 56px 0; }
+    .section-sumi {
+      background-color: var(--bg-sumi);
+      color: var(--text-on-sumi);
+      position: relative;
+      overflow: hidden;
+    }
+    .section-sumi .sub-text { color: var(--text-on-sumi-sub); }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--accent-ai);
+      margin-bottom: 14px;
+    }
+    .hanko-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--accent-shu);
+      border-radius: 1px;
+    }
+    .section-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(1.7rem, 3.4vw, 2.7rem);
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+    .section-lead {
+      font-size: 1rem;
+      color: var(--text-sub);
+      max-width: 640px;
+    }
+    .center { text-align: center; }
+    .center .section-lead { margin: 0 auto; }
+
+    /* ボタン */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.28s var(--ease);
+    }
+    .btn-dark { background: var(--text-ink); color: #fff; }
+    .btn-dark:hover { background: var(--accent-ai); transform: translateY(-2px); }
+    .btn-ai {
+      background: var(--accent-ai);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(22, 66, 140, 0.22);
+    }
+    .btn-ai:hover { background: var(--accent-ai-light); transform: translateY(-2px); }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.5);
+      color: var(--text-ink);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-outline:hover { border-color: var(--text-ink); background: #fff; }
+
+    /* ヒーロー */
+    .hero {
+      position: relative;
+      padding: 84px 0 88px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .hero-curve-svg {
+      position: absolute;
+      right: 0;
+      bottom: 18px;
+      width: min(860px, 92vw);
+      height: auto;
+      pointer-events: none;
+      opacity: 0.78;
+      z-index: 0;
+    }
+    .hero-layout {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .hero-logo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-logo-img {
+      width: 100%;
+      max-width: 230px;
+      height: auto;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-pure);
+      border: 1px solid var(--border-light);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(2.15rem, 4.6vw, 3.65rem);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+    .hero-sub-catch {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(1.25rem, 2.3vw, 1.8rem);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .ai-char { color: var(--accent-ai); }
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-sub);
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* ハイライト指標帯（一目でわかる強み） */
+    .trust-strip {
+      background: var(--bg-pure);
+      border-bottom: 1px solid var(--border-light);
+      padding: 26px 0;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .trust-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg-washi);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .trust-item strong { display: block; font-size: 0.9rem; line-height: 1.3; }
+    .trust-item span { font-size: 0.78rem; color: var(--text-sub); }
+
+    /* Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+    .bento-card {
+      background: var(--bg-pure);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    .bento-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .bento-sumi {
+      background: var(--bg-sumi);
+      color: var(--text-on-sumi);
+      border-color: var(--border-sumi);
+    }
+    .bento-sumi .sub { color: var(--text-on-sumi-sub); }
+    .bento-ai-tint {
+      background: linear-gradient(155deg, #ffffff 0%, #f1f4f9 100%);
+      border-color: rgba(22, 66, 140, 0.14);
+    }
+
+    /* 共通グリッド・カード */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+    .apple-card {
+      background: var(--bg-pure);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      transition: all 0.32s var(--ease);
+    }
+    .apple-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .sumi-card {
+      background: var(--bg-sumi-card);
+      border: 1px solid var(--border-sumi);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: border-color 0.28s ease;
+    }
+    .sumi-card:hover { border-color: rgba(255,255,255,0.28); }
+
+    .media-box {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-stone);
+      margin-bottom: 18px;
+    }
+    .media-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
+    .apple-card:hover .media-box img { transform: scale(1.03); }
+
+    /* サブページヘッダー */
+    .page-hero {
+      padding: 64px 0 42px;
+      border-bottom: 1px solid var(--border-light);
+      background: linear-gradient(180deg, rgba(22, 66, 140, 0.04) 0%, rgba(247, 246, 242, 0) 100%);
+    }
+
+    /* 代表挨拶 */
+    .rep-box {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .rep-photo {
+      width: 220px;
+      height: 220px;
+      border-radius: var(--radius-xl);
+      object-fit: cover;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* ツールチップ */
+    .tool-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip {
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: var(--bg-washi);
+      border: 1px solid var(--border-light);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* ニュース */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--bg-pure);
+      border: 1px solid var(--border-light);
+      color: var(--text-sub);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--text-ink);
+      color: #fff;
+      border-color: var(--text-ink);
+    }
+    .news-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+    .news-cat {
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--accent-ai-soft);
+      color: var(--accent-ai);
+      font-weight: 700;
+    }
+
+    /* フォーム（iOSズーム防止のため16px） */
+    .form-group { margin-bottom: 20px; }
+    label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 8px; }
+    .req { color: var(--accent-shu); margin-left: 4px; }
+    input[type="text"], input[type="email"], input[type="password"], select, textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-washi);
+      color: var(--text-ink);
+      font-family: inherit;
+      font-size: 16px;
+      transition: 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--accent-ai);
+      box-shadow: 0 0 0 4px rgba(22, 66, 140, 0.1);
+    }
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 10px 14px;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      background: var(--bg-washi);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .check-item input { width: 18px; height: 18px; accent-color: var(--accent-ai); }
+
+    .alert-box {
+      display: none;
+      padding: 15px 18px;
+      border-radius: 12px;
+      margin-top: 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .alert-success { background: #eef6ff; border: 1px solid #bfdbfe; color: #1e3a8a; }
+    .alert-error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+    /* FAQ */
+    details {
+      background: var(--bg-pure);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin-bottom: 12px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::after { content: '＋'; color: var(--accent-ai); flex-shrink: 0; }
+    details[open] summary::after { content: '−'; }
+    details p { margin-top: 12px; color: var(--text-sub); font-size: 0.92rem; }
+
+    /* モーダル */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 21, 0.48);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-content {
+      background: var(--bg-pure);
+      border-radius: var(--radius-xl);
+      max-width: 680px;
+      width: 100%;
+      padding: 32px;
+      max-height: 86vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.22);
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--bg-washi);
+      border: 1px solid var(--border-light);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    /* フッター */
+    footer {
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-stone);
+      padding: 56px 0 28px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 36px;
+      margin-bottom: 36px;
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a { color: var(--text-sub); font-size: 0.88rem; transition: 0.2s; }
+    .footer-links a:hover { color: var(--text-ink); }
+    .copyright {
+      border-top: 1px solid var(--border-light);
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text-sub);
+      font-size: 0.8rem;
+    }
+
+    /* ==================== レスポンシブ（タブレット & スマホ最適化） ==================== */
+    @media (max-width: 1024px) {
+      .hero-layout { grid-template-columns: 190px 1fr; gap: 36px; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      .container { padding: 0 20px; }
+      .section { padding: 64px 0; }
+      .section-sm { padding: 48px 0; }
+      .menu-toggle { display: inline-flex; }
+
+      /* スマホ用フルスクリーンすりガラスドロワー */
+      nav {
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: calc(100vh - 64px);
+        background: rgba(247, 246, 242, 0.96);
+        backdrop-filter: saturate(180%) blur(24px);
+        -webkit-backdrop-filter: saturate(180%) blur(24px);
+        padding: 28px 24px;
+        display: none;
+        overflow-y: auto;
+        z-index: 115;
+      }
+      nav.open { display: block; animation: pageFade 0.25s var(--ease); }
+      nav ul { flex-direction: column; align-items: stretch; gap: 10px; }
+      nav a {
+        display: flex;
+        padding: 15px 18px;
+        font-size: 1rem;
+        border-radius: 14px;
+        background: rgba(255,255,255,0.65);
+        border: 1px solid var(--border-light);
+      }
+      nav a.nav-cta {
+        margin-left: 0;
+        margin-top: 8px;
+        justify-content: center;
+        padding: 15px 18px;
+        background: var(--text-ink);
+        border-color: var(--text-ink);
+      }
+
+      .hero { padding: 48px 0 58px; }
+      .hero-layout { grid-template-columns: 1fr; gap: 22px; text-align: left; }
+      .hero-logo-wrap { justify-content: flex-start; }
+      .hero-logo-img { max-width: 140px; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+
+      .span-7, .span-5 { grid-column: span 12; }
+      .bento-card { padding: 26px 22px; }
+      .grid-2, .grid-3, .footer-grid, .rep-box { grid-template-columns: 1fr; }
+      .rep-photo { margin: 0 auto; width: 180px; height: 180px; }
+      .modal-content { padding: 24px 20px; }
+    }
+
+    @media (max-width: 520px) {
+      .trust-grid { grid-template-columns: 1fr; gap: 14px; }
+      .grid-4 { grid-template-columns: 1fr; }
+      .check-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ヘッダー -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#home" class="brand" data-link="home">
+        <img src="images/logo.png" alt="冪 べき BEKI ロゴ" class="brand-logo" onerror="this.onerror=null; this.src=createFallbackLogo();" />
+        <div class="brand-title">
+          <span class="brand-name">冪</span>
+          <span class="brand-en">BEKI</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="メニューを開く">
+        <svg class="picto" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+
+      <nav id="mainNav">
+        <ul>
+          <li><a href="#home" data-link="home" class="active">ホーム</a></li>
+          <li><a href="#about" data-link="about">概要</a></li>
+          <li><a href="#news" data-link="news">ニュース</a></li>
+          <li><a href="#contact" data-link="contact">お問い合わせ</a></li>
+          <li>
+            <a href="#staff" data-link="staff" class="nav-staff">
+              <svg class="picto picto-sm" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              スタッフ専用
+            </a>
+          </li>
+          <li><a href="#request" data-link="request" class="nav-cta">制作を依頼する</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. ホーム ==================== -->
+    <section id="page-home" class="page-view active">
+      <!-- ヒーロー -->
+      <div class="hero">
+        <svg class="hero-curve-svg" viewBox="0 0 820 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="20" y1="312" x2="804" y2="312" stroke="#16428c" stroke-opacity="0.22" stroke-width="1.5"/>
+          <path d="M 796 306 L 806 312 L 796 318" stroke="#16428c" stroke-opacity="0.28" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 55 310 C 310 308, 610 278, 768 28" stroke="#16428c" stroke-opacity="0.28" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 110 311 C 350 309, 635 280, 776 42" stroke="#16428c" stroke-opacity="0.14" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="534" cy="242" r="9" fill="#f7f6f2" stroke="#16428c" stroke-opacity="0.35" stroke-width="2.5"/>
+        </svg>
+
+        <div class="container hero-layout">
+          <div class="hero-logo-wrap">
+            <img src="images/logo.png" alt="冪 べき BEKI" class="hero-logo-img" onerror="this.onerror=null; this.src=createFallbackLogo();" />
+          </div>
+
+          <div>
+            <div class="hero-badge">
+              <svg class="picto picto-sm" viewBox="0 0 24 24"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.8l-5.8 3.1 1.1-6.5L2.6 8.8l6.5-.9z"/></svg>
+              ココナラ ゴールドランク突破｜非法人クリエイティブチーム
+            </div>
+            <h1>
+              <span class="ai-char">直</span>線的な成長を、<br />超えていけ
+            </h1>
+            <div class="hero-sub-catch">
+              <span class="ai-char">「冪」</span>のクリエイティブで、未来を動かす。
+            </div>
+            <p class="hero-desc">
+              常識にとらわれない若い感性と最新トレンド、そして論理的な技術力をひとつに。
+              動画制作・イラスト・SNS運用・3Dモデリング・プログラミングまでを一貫して手がけ、あなたのビジネスに「冪乗（2のn乗）」の進化をもたらします。
+            </p>
+            <div class="hero-actions">
+              <a href="#request" data-link="request" class="btn btn-dark">制作・開発を依頼する →</a>
+              <a href="#about" data-link="about" class="btn btn-outline">「冪」の理念と概要を見る</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 一目でわかる4つの強み帯 -->
+      <div class="trust-strip">
+        <div class="container trust-grid">
+          <div class="trust-item">
+            <div class="trust-icon"><svg class="picto picto-sm" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+            <div><strong>最短翌日納品</strong><span>スピードと丁寧さを両立</span></div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon"><svg class="picto picto-sm" viewBox="0 0 24 24"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.8l-5.8 3.1 1.1-6.5L2.6 8.8l6.5-.9z"/></svg></div>
+            <div><strong>ゴールドランク実績</strong><span>ココナラでの確かな評価</span></div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon"><svg class="picto picto-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div>
+            <div><strong>7分野ワンストップ</strong><span>複数スキルの掛け合わせ対応</span></div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon"><svg class="picto picto-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div><strong>高品質×適正価格</strong><span>無駄を省いたグループ運営</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bento Grid：理念と強み -->
+      <div class="section">
+        <div class="container">
+          <div class="section-header center reveal" style="margin-bottom: 44px;">
+            <span class="eyebrow"><span class="hanko-dot"></span> PHILOSOPHY &amp; STRENGTH</span>
+            <h2 class="section-title">「高品質」を「適正価格」で。<br />すべての依頼に、迅速・丁寧・最高品質を。</h2>
+            <p class="section-lead">
+              才能あるクリエイターが輝くチーム体制と無駄を省いた運営により、他社には真似できないスピードとコストパフォーマンスを実現します。
+            </p>
+          </div>
+
+          <div class="bento-grid">
+            <div class="bento-card bento-ai-tint span-7 reveal">
+              <div class="picto-box">
+                <svg class="picto" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+              </div>
+              <div class="mono" style="font-size:0.75rem; color:var(--accent-ai); font-weight:600; margin-bottom:6px;">01 / EXPONENTIAL GROWTH — 2ⁿ</div>
+              <h3 class="mincho" style="font-size:1.45rem; margin-bottom:10px;">指数関数的な成長の実現</h3>
+              <p style="color:var(--text-sub); font-size:0.94rem;">
+                数学における「冪乗（1, 2, 4, 8, 16, 32…）」のように、ある地点から爆発的なカーブを描いて進化する。ITシステムとクリエイティブの力で、クライアント様のビジネスと社会を指数関数的に飛躍させます。
+              </p>
+            </div>
+
+            <div class="bento-card bento-sumi span-5 reveal">
+              <div class="picto-box sumi-picto-box">
+                <svg class="picto" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </div>
+              <div class="mono" style="font-size:0.75rem; color:#9ea3ab; margin-bottom:6px;">02 / SPEED &amp; VALUE</div>
+              <h3 class="mincho" style="font-size:1.4rem; margin-bottom:10px;">圧倒的なスピードとコスパ</h3>
+              <p class="sub" style="font-size:0.92rem;">
+                チーム体制の効率化と法人コストを省いた機動的な運営により、最短翌日納品も可能なスピードとリーズナブルな価格設定を両立しています。
+              </p>
+            </div>
+
+            <div class="bento-card span-5 reveal">
+              <div class="picto-box">
+                <svg class="picto" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <div class="mono" style="font-size:0.75rem; color:var(--accent-ai); font-weight:600; margin-bottom:6px;">03 / IDEMPOTENCE — f(f(x)) = f(x)</div>
+              <h3 class="mincho" style="font-size:1.4rem; margin-bottom:10px;">絶対的な安定性「冪等性」</h3>
+              <p style="color:var(--text-sub); font-size:0.92rem;">
+                同じ操作を繰り返しても必ず同じ結果が返る「冪等性」。常に100%バグなく、絶対にブレない信頼性を担保するエンジニア集団のプライドです。
+              </p>
+            </div>
+
+            <div class="bento-card span-7 reveal">
+              <div class="picto-box">
+                <svg class="picto" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              </div>
+              <div class="mono" style="font-size:0.75rem; color:var(--accent-ai); font-weight:600; margin-bottom:6px;">04 / ONE-STOP CREATIVE</div>
+              <h3 class="mincho" style="font-size:1.4rem; margin-bottom:10px;">多彩な専門性を、窓口ひとつで。</h3>
+              <p style="color:var(--text-sub); font-size:0.94rem;">
+                動画編集、イラスト、SNS運用、3Dモデリング、プログラミングまで各分野のプロが結集。単体業務から「動画×SNS×3D」などの複合案件まで一貫して対応します。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 墨セクション：提供可能な「冪」のクリエイティブ -->
+      <div class="section section-sumi">
+        <div class="container">
+          <div class="reveal" style="margin-bottom: 44px;">
+            <span class="eyebrow" style="color:#d1d5db;"><span class="hanko-dot"></span> SERVICES</span>
+            <h2 class="section-title" style="color:#fff;">提供可能な「冪」のクリエイティブ</h2>
+            <p class="sub-text" style="max-width:640px;">
+              複数のスキルを掛け合わせることで、ターゲットの感情を動かし、ビジネスに飛躍をもたらす表現を実現します。
+            </p>
+          </div>
+
+          <div class="grid-3" style="margin-bottom: 22px;">
+            <div class="apple-card reveal" style="background:var(--bg-sumi-card); border-color:var(--border-sumi); color:#fff;">
+              <div class="media-box">
+                <img src="images/service-video.jpg" alt="動画制作全般" onerror="this.onerror=null; this.src=createPlaceholderImg('VIDEO PRODUCTION', '#16428c');" />
+              </div>
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                <svg class="picto" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg>
+                <h3 class="mincho" style="font-size:1.18rem;">動画制作・編集全般</h3>
+              </div>
+              <p class="sub-text" style="font-size:0.89rem;">
+                YouTube編集からPV制作、企画・撮影・構成まで。視覚効果を最大化するプロの編集でターゲットの心を動かします。
+              </p>
+            </div>
+
+            <div class="apple-card reveal" style="background:var(--bg-sumi-card); border-color:var(--border-sumi); color:#fff;">
+              <div class="media-box">
+                <img src="images/service-illust.jpg" alt="イラスト・ブランドデザイン" onerror="this.onerror=null; this.src=createPlaceholderImg('ILLUSTRATION & BRAND', '#16428c');" />
+              </div>
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                <svg class="picto" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
+                <h3 class="mincho" style="font-size:1.18rem;">イラスト・ブランドデザイン</h3>
+              </div>
+              <p class="sub-text" style="font-size:0.89rem;">
+                MVイラスト、アイコン制作、ロゴデザイン、アニメ風画像制作まで。あなたの世界観を鮮やかに描き出します。
+              </p>
+            </div>
+
+            <div class="apple-card reveal" style="background:var(--bg-sumi-card); border-color:var(--border-sumi); color:#fff;">
+              <div class="media-box">
+                <img src="images/service-3d.jpg" alt="3Dモデリング" onerror="this.onerror=null; this.src=createPlaceholderImg('3D MODELING', '#16428c');" />
+              </div>
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                <svg class="picto" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><path d="M12 22V12"/><path d="M21 7l-9 5-9-5"/></svg>
+                <h3 class="mincho" style="font-size:1.18rem;">3Dモデリング</h3>
+              </div>
+              <p class="sub-text" style="font-size:0.89rem;">
+                メタバースや次世代コンテンツに対応する立体造形を制作。映像やWebとの複合表現も得意としています。
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-4">
+            <div class="sumi-card reveal">
+              <div class="picto-box sumi-picto-box">
+                <svg class="picto" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+              </div>
+              <h4 style="margin-bottom:8px;">SNS運用代行・素材制作</h4>
+              <p class="sub-text" style="font-size:0.85rem;">アルゴリズムを意識した戦略的運用と素材制作で、確かな実績とともにファンを増やします。</p>
+            </div>
+            <div class="sumi-card reveal">
+              <div class="picto-box sumi-picto-box">
+                <svg class="picto" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+              </div>
+              <h4 style="margin-bottom:8px;">ライブ配信サポート</h4>
+              <p class="sub-text" style="font-size:0.85rem;">機材選定から当日のオペレーションまで一括支援し、安定した配信を実現します。</p>
+            </div>
+            <div class="sumi-card reveal">
+              <div class="picto-box sumi-picto-box">
+                <svg class="picto" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              </div>
+              <h4 style="margin-bottom:8px;">マルチツール対応</h4>
+              <p class="sub-text" style="font-size:0.85rem;">YMM4 / CapCut / Canva / Premiere Pro を案件に応じて最適に駆使します。</p>
+            </div>
+            <div class="sumi-card reveal">
+              <div class="picto-box sumi-picto-box">
+                <svg class="picto" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <h4 style="margin-bottom:8px;">プログラミング</h4>
+              <p class="sub-text" style="font-size:0.85rem;">論理的で効率的なシステム・導線設計により、信頼性の高い開発を行います。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 最新情報 -->
+      <div class="section">
+        <div class="container">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; margin-bottom:32px;">
+            <div>
+              <span class="eyebrow"><span class="hanko-dot"></span> LATEST NEWS</span>
+              <h2 class="section-title" style="margin-bottom:0;">最新情報</h2>
+            </div>
+            <a href="#news" data-link="news" class="btn btn-outline">ニュース一覧を見る →</a>
+          </div>
+          <div id="homeNewsGrid" class="grid-3"></div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="container">
+        <div class="bento-card bento-ai-tint center reveal" style="padding: 56px 24px;">
+          <span class="eyebrow"><span class="hanko-dot"></span> CONTACT &amp; ORDER</span>
+          <h2 class="section-title">あなたのビジネスに、<br />テクノロジーとクリエイティブの「冪」の進化を。</h2>
+          <p class="section-lead" style="margin-bottom: 28px;">
+            ご依頼・ご相談はお気軽にどうぞ。企画からデザイン、動画、実装までワンストップで伴走します。
+          </p>
+          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <a href="#request" data-link="request" class="btn btn-ai">制作を依頼する</a>
+            <a href="#contact" data-link="contact" class="btn btn-outline">まずは相談・問い合わせ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 概要 ==================== -->
+    <section id="page-about" class="page-view">
+      <div class="page-hero">
+        <div class="container">
+          <span class="eyebrow"><span class="hanko-dot"></span> ABOUT US</span>
+          <h1 class="section-title">グループ概要・企業理念</h1>
+          <p class="section-lead">
+            「冪（べき）」は、法人ではなく実力と情熱で結集したクリエイティブ＆ITエンジニアグループです。
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container grid-2">
+          <div class="bento-card bento-ai-tint">
+            <span class="eyebrow"><span class="hanko-dot"></span> VISION</span>
+            <h2 class="mincho" style="font-size:1.55rem; margin-bottom:12px;">「高品質」を「適正価格」で。</h2>
+            <p style="color:var(--text-sub);">
+              クリエイティブの敷居を下げ、誰もが表現できる世界を目指します。妥協のないプロ品質を身近な価格で届け、挑戦するすべての人の表現を支えます。
+            </p>
+          </div>
+          <div class="bento-card">
+            <span class="eyebrow"><span class="hanko-dot"></span> MISSION</span>
+            <h2 class="mincho" style="font-size:1.55rem; margin-bottom:12px;">迅速・丁寧・最高品質の創造</h2>
+            <p style="color:var(--text-sub);">
+              才能あるクリエイターが輝ける場所を創造し、すべての依頼に対して「迅速・丁寧・最高品質」で応えます。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-sm section-sumi">
+        <div class="container">
+          <div class="center" style="margin-bottom:40px;">
+            <span class="eyebrow" style="color:#d1d5db;"><span class="hanko-dot"></span> PHILOSOPHY</span>
+            <h2 class="section-title" style="color:#fff;">「冪」に込める2つの理念</h2>
+          </div>
+          <div class="grid-2">
+            <div class="sumi-card">
+              <span class="mono" style="font-size:0.78rem; color:#9ea3ab;">01 / EXPONENTIAL GROWTH (2ⁿ)</span>
+              <h3 class="mincho" style="font-size:1.4rem; margin:10px 0 14px;">指数関数的な成長の実現</h3>
+              <p class="sub-text" style="font-size:0.93rem;">
+                数学における「冪乗（累乗：2のn乗）」は、1、2、4、8、16、32…と、ある地点から爆発的なカーブを描いて進化する性質を持っています。<br /><br />
+                「私たちが提供するITシステムやサービスによって、クライアントのビジネス、そして社会の進化を『指数関数的（冪乗）に大爆発させる』存在になる」という、成長と革新の意志を宿します。
+              </p>
+            </div>
+            <div class="sumi-card">
+              <span class="mono" style="font-size:0.78rem; color:#9ea3ab;">02 / IDEMPOTENCE (f(f(x)) = f(x))</span>
+              <h3 class="mincho" style="font-size:1.4rem; margin:10px 0 14px;">絶対的な安定性と信頼性の約束</h3>
+              <p class="sub-text" style="font-size:0.93rem;">
+                ITのプログラミング・API設計において最も重要な概念の一つに「冪等性（べきとうせい）」があります。「ある操作を何回繰り返しても、必ず同じ結果が返ってくる」という性質です。<br /><br />
+                「どれだけ世界やテクノロジーが変化しても、私たちのコードとシステムは『常に100%バグなく、絶対にブレない信頼性（冪等性）』を担保する」という、エンジニア集団としての最高峰のプライドを表現します。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <div class="bento-card rep-box">
+            <img src="images/rep-towa.jpg" alt="代表 永和（とわ）" class="rep-photo" onerror="this.onerror=null; this.src=createPlaceholderImg('代表：永和（とわ）', '#16428c');" />
+            <div>
+              <span class="eyebrow"><span class="hanko-dot"></span> REPRESENTATIVE</span>
+              <h2 class="mincho" style="font-size:1.65rem; margin-bottom:14px;">代表の永和（とわ）です。</h2>
+              <p style="color:var(--text-sub); margin-bottom:14px;">
+                私たちは、年齢や経歴にとらわれず「実力」と「情熱」を評価するチームです。クリエイターが心から楽しみ、その熱量がクライアント様の成果物に宿る。そんな好循環を生み出すことを目指しています。
+              </p>
+              <p class="mincho" style="font-size:1.08rem; font-weight:700; color:var(--accent-ai);">
+                新しい時代のクリエイティブを、私たちと一緒に創りましょう。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-sm" style="padding-top:0;">
+        <div class="container grid-2">
+          <div class="apple-card">
+            <span class="eyebrow"><span class="hanko-dot"></span> STRENGTHS</span>
+            <h3 class="mincho" style="font-size:1.3rem; margin-bottom:16px;">強みとこだわり</h3>
+            <ul style="list-style:none; display:flex; flex-direction:column; gap:12px; color:var(--text-sub); font-size:0.93rem;">
+              <li><strong style="color:var(--text-ink);">1. 圧倒的なスピード：</strong>最短翌日納品も可能。ビジネスの進化の速度を落としません。</li>
+              <li><strong style="color:var(--text-ink);">2. 高いコストパフォーマンス：</strong>リーズナブルな価格設定で高品質なものを作成します。</li>
+              <li><strong style="color:var(--text-ink);">3. 本質的なデザイン・動画表現：</strong>「伝える」の先へ。ターゲットに刺さりビジネスを動かします。</li>
+              <li><strong style="color:var(--text-ink);">4. 掛け算のスキル：</strong>単体業務から動画×SNS×3Dといった複合案件まで柔軟に対応可能。</li>
+              <li><strong style="color:var(--text-ink);">5. 信頼の対話：</strong>丁寧なヒアリングと迅速なレスポンス。（※ココナラ ゴールドランク突破実績あり）</li>
+            </ul>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:24px;">
+            <div class="apple-card">
+              <span class="eyebrow"><span class="hanko-dot"></span> TOOLS</span>
+              <h3 class="mincho" style="font-size:1.22rem;">主な使用ツール</h3>
+              <div class="tool-chips">
+                <span class="chip">Adobe Premiere Pro</span>
+                <span class="chip">YMM4（ゆっくりムービーメーカー4）</span>
+                <span class="chip">CapCut</span>
+                <span class="chip">Canva / Canva Pro</span>
+              </div>
+            </div>
+
+            <div class="apple-card">
+              <span class="eyebrow"><span class="hanko-dot"></span> RECOMMENDED</span>
+              <h3 class="mincho" style="font-size:1.22rem;">こんな方におすすめです</h3>
+              <ul style="padding-left:18px; color:var(--text-sub); font-size:0.92rem; margin-top:10px; display:flex; flex-direction:column; gap:8px;">
+                <li>直線的な成長にとどまらず、ビジネスを一気にスケール（大爆発）させたい方</li>
+                <li>企画からデザイン、動画、実装まで窓口を一つにまとめて劇的に効率化したい方</li>
+                <li>圧倒的なスピードと丁寧な仕上がりを両立させたい方</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="container" style="margin-top:24px;">
+          <div class="apple-card">
+            <h3 class="mincho" style="margin-bottom:14px;">グループ情報</h3>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:16px; font-size:0.92rem;">
+              <div><span style="color:var(--text-sub);">名称：</span><br /><strong>冪（べき / BEKI）</strong></div>
+              <div><span style="color:var(--text-sub);">形態：</span><br /><strong>クリエイティブ＆ITグループ（非法人）</strong></div>
+              <div><span style="color:var(--text-sub);">代表：</span><br /><strong>永和（とわ）</strong></div>
+              <div><span style="color:var(--text-sub);">実績：</span><br /><strong>ココナラ ゴールドランク突破</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ニュース ==================== -->
+    <section id="page-news" class="page-view">
+      <div class="page-hero">
+        <div class="container">
+          <span class="eyebrow"><span class="hanko-dot"></span> NEWS</span>
+          <h1 class="section-title">最新情報</h1>
+          <p class="section-lead">チームの活動報告や新サービスのリリース情報など、最新のアップデートをお届けします。</p>
+        </div>
+      </div>
+      <div class="section">
+        <div class="container">
+          <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">すべて</button>
+            <button class="filter-btn" data-filter="お知らせ">お知らせ</button>
+            <button class="filter-btn" data-filter="実績">実績</button>
+            <button class="filter-btn" data-filter="リリース">新サービス</button>
+          </div>
+          <div id="newsListGrid" class="grid-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ご依頼 ==================== -->
+    <section id="page-request" class="page-view">
+      <div class="page-hero">
+        <div class="container">
+          <span class="eyebrow"><span class="hanko-dot"></span> REQUEST</span>
+          <h1 class="section-title">制作・開発のご依頼</h1>
+          <p class="section-lead">単体業務から複数スキルを掛け合わせた複合案件まで、まずはご希望をお聞かせください。</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <div class="grid-4" style="margin-bottom: 40px;">
+            <div class="apple-card">
+              <div class="picto-box"><svg class="picto" viewBox="0 0 24 24"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+              <h4>1. ご相談送信</h4>
+              <p style="font-size:0.85rem; color:var(--text-sub); margin-top:6px;">希望内容や納期感をお送りください。</p>
+            </div>
+            <div class="apple-card">
+              <div class="picto-box"><svg class="picto" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+              <h4>2. ヒアリング</h4>
+              <p style="font-size:0.85rem; color:var(--text-sub); margin-top:6px;">迅速にお見積りと進行案をご提示します。</p>
+            </div>
+            <div class="apple-card">
+              <div class="picto-box"><svg class="picto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+              <h4>3. 制作・実装</h4>
+              <p style="font-size:0.85rem; color:var(--text-sub); margin-top:6px;">専門チームが丁寧かつスピーディに制作。</p>
+            </div>
+            <div class="apple-card">
+              <div class="picto-box"><svg class="picto" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+              <h4>4. 納品完了</h4>
+              <p style="font-size:0.85rem; color:var(--text-sub); margin-top:6px;">最短翌日納品も可能な万全の体制です。</p>
+            </div>
+          </div>
+
+          <div class="bento-card" style="max-width:860px; margin:0 auto;">
+            <h2 class="mincho" style="margin-bottom:24px;">ご依頼・お見積りフォーム</h2>
+            <form id="requestForm">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>お名前 / 活動名 / 企業名<span class="req">*</span></label>
+                  <input type="text" required placeholder="例：山田 太郎" />
+                </div>
+                <div class="form-group">
+                  <label>メールアドレス<span class="req">*</span></label>
+                  <input type="email" required placeholder="example@email.com" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>ご希望のサービス（複数選択可）<span class="req">*</span></label>
+                <div class="check-grid">
+                  <label class="check-item"><input type="checkbox" value="動画制作" /> 動画制作・編集全般</label>
+                  <label class="check-item"><input type="checkbox" value="イラスト" /> イラスト制作</label>
+                  <label class="check-item"><input type="checkbox" value="SNS運用" /> SNS運用代行・素材</label>
+                  <label class="check-item"><input type="checkbox" value="ブランドデザイン" /> ロゴ・アニメ風画像</label>
+                  <label class="check-item"><input type="checkbox" value="3Dモデリング" /> 3Dモデリング</label>
+                  <label class="check-item"><input type="checkbox" value="ライブ配信" /> ライブ配信サポート</label>
+                  <label class="check-item"><input type="checkbox" value="プログラミング" /> プログラミング</label>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>ご希望納期</label>
+                  <select>
+                    <option>通常（1週間〜2週間程度）</option>
+                    <option>お急ぎ（2〜4日以内）</option>
+                    <option>超特急（最短翌日納品希望・要相談）</option>
+                    <option>継続・運用案件</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>ご予算感</label>
+                  <select>
+                    <option>〜10,000円</option>
+                    <option>10,000円 〜 30,000円</option>
+                    <option>30,000円 〜 100,000円</option>
+                    <option>100,000円以上</option>
+                    <option>まずは相談して決めたい</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>ご希望ツール（動画・デザイン等の場合）</label>
+                <select>
+                  <option>おまかせ（冪チームで最適なツールを選定）</option>
+                  <option>Adobe Premiere Pro</option>
+                  <option>YMM4（ゆっくりムービーメーカー4）</option>
+                  <option>CapCut</option>
+                  <option>Canva / Canva Pro</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>ご依頼内容の詳細<span class="req">*</span></label>
+                <textarea rows="5" required placeholder="イメージ、目的、参考URLなどをお気軽にご記入ください。"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-ai" style="width:100%;">この内容で依頼・見積りを相談する</button>
+              <div id="requestAlert" class="alert-box alert-success">
+                ご依頼を受け付けました！確認のうえ迅速にご返信いたします。（※静的デモ：実運用時はFormspree等の送信先を設定してください）
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. お問い合わせ ==================== -->
+    <section id="page-contact" class="page-view">
+      <div class="page-hero">
+        <div class="container">
+          <span class="eyebrow"><span class="hanko-dot"></span> CONTACT</span>
+          <h1 class="section-title">お問い合わせ</h1>
+          <p class="section-lead">制作前のご相談、コラボ、クリエイター参加希望など、お気軽にお問い合わせください。</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container grid-2" style="align-items:start;">
+          <div class="bento-card">
+            <h2 class="mincho" style="margin-bottom:20px;">メッセージを送る</h2>
+            <form id="contactForm">
+              <div class="form-group">
+                <label>お問い合わせ種別<span class="req">*</span></label>
+                <select required>
+                  <option>サービスに関するご相談</option>
+                  <option>コラボ・業務提携のご相談</option>
+                  <option>クリエイター・エンジニア応募</option>
+                  <option>その他のお問い合わせ</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>お名前<span class="req">*</span></label>
+                <input type="text" required placeholder="お名前" />
+              </div>
+              <div class="form-group">
+                <label>ご連絡先（メールまたはSNS ID）<span class="req">*</span></label>
+                <input type="text" required placeholder="email@example.com / @id" />
+              </div>
+              <div class="form-group">
+                <label>内容<span class="req">*</span></label>
+                <textarea rows="5" required placeholder="ご相談内容をご記入ください。"></textarea>
+              </div>
+              <button type="submit" class="btn btn-dark" style="width:100%;">送信する</button>
+              <div id="contactAlert" class="alert-box alert-success">
+                お問い合わせを受け付けました！迅速にご返信いたします。（※静的デモ動作）
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <h3 class="mincho" style="font-size:1.35rem; margin-bottom:18px;">よくあるご質問</h3>
+            <details open>
+              <summary>法人ではないグループとのことですが、企業からの発注も可能ですか？</summary>
+              <p>はい、可能です。個人の方から企業様まで多数の制作実績（ココナラ ゴールドランク突破）があり、丁寧かつ迅速な進行をお約束いたします。</p>
+            </details>
+            <details>
+              <summary>本当に最短翌日納品が可能ですか？</summary>
+              <p>素材のご準備状況や制作ボリュームにもよりますが、最短翌日納品に対応しております。お急ぎの案件はぜひ一度ご相談ください。</p>
+            </details>
+            <details>
+              <summary>動画・イラスト・Webなどをまとめてお願いできますか？</summary>
+              <p>もちろんです。「冪」は多彩な専門性が結集したチームですので、窓口一つで複合案件を一貫してサポートできます。</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. スタッフ専用 ==================== -->
+    <section id="page-staff" class="page-view">
+      <div class="page-hero">
+        <div class="container">
+          <span class="eyebrow"><span class="hanko-dot"></span> STAFF ONLY</span>
+          <h1 class="section-title">スタッフ専用ポータル</h1>
+          <p class="section-lead">所属クリエイター・エンジニア向けの社内共有ページです。</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <div id="staffLoginCard" class="bento-card" style="max-width:440px; margin:0 auto; text-align:center;">
+            <img src="images/logo.png" alt="冪" style="width:72px; height:auto; margin:0 auto 12px; object-fit:contain; mix-blend-mode:multiply;" onerror="this.onerror=null; this.src=createFallbackLogo();" />
+            <h2 class="mincho" style="margin-bottom:8px;">メンバー認証</h2>
+            <p style="font-size:0.85rem; color:var(--text-sub); margin-bottom:20px;">
+              社内パスコードを入力してください。<br />
+              <span class="mono" style="color:var(--accent-ai);">(デモ用パス: beki2025)</span>
+            </p>
+            <form id="staffLoginForm">
+              <div class="form-group" style="text-align:left;">
+                <label>メンバー名（任意）</label>
+                <input type="text" id="staffIdInput" placeholder="例：永和" />
+              </div>
+              <div class="form-group" style="text-align:left;">
+                <label>パスコード</label>
+                <input type="password" id="staffPassInput" required placeholder="パスコード" />
+              </div>
+              <button type="submit" class="btn btn-dark" style="width:100%;">入る</button>
+              <div id="staffLoginError" class="alert-box alert-error">パスコードが正しくありません。</div>
+            </form>
+          </div>
+
+          <div id="staffDashboard" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:24px;">
+              <div>
+                <span class="eyebrow" style="margin-bottom:4px;"><span class="hanko-dot"></span> AUTHENTICATED</span>
+                <h2 class="mincho" id="staffWelcome">ようこそ</h2>
+              </div>
+              <button id="staffLogoutBtn" class="btn btn-outline">ログアウト</button>
+            </div>
+            <div class="grid-3">
+              <div class="apple-card">
+                <div class="picto-box"><svg class="picto" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h6"/></svg></div>
+                <h4>案件・進行ボード</h4>
+                <p style="color:var(--text-sub); font-size:0.86rem; margin:8px 0 16px;">担当案件のステータスと納期を確認します。</p>
+                <a href="#" class="btn btn-outline" style="width:100%; font-size:0.85rem;" onclick="alert('実運用時はNotion / Discord等のURLを設定してください。'); return false;">開く ↗</a>
+              </div>
+              <div class="apple-card">
+                <div class="picto-box"><svg class="picto" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+                <h4>ロゴ・素材ダウンロード</h4>
+                <p style="color:var(--text-sub); font-size:0.86rem; margin:8px 0 16px;">公式ロゴや提案資料テンプレートを取得します。</p>
+                <a href="images/logo.png" download class="btn btn-outline" style="width:100%; font-size:0.85rem;">logo.png を保存 ↓</a>
+              </div>
+              <div class="apple-card">
+                <div class="picto-box"><svg class="picto" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                <h4>品質基準・規約</h4>
+                <p style="color:var(--text-sub); font-size:0.86rem; margin:8px 0 16px;">「冪等性」に基づく納品前チェックリスト。</p>
+                <a href="#about" data-link="about" class="btn btn-outline" style="width:100%; font-size:0.85rem;">理念を確認</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ニュース詳細モーダル -->
+  <div id="newsModal" class="modal-backdrop">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="news-meta" id="modalMeta"></div>
+      <h2 class="mincho" id="modalTitle" style="margin-bottom:16px; font-size:1.45rem;"></h2>
+      <div class="media-box" id="modalImgBox"></div>
+      <p id="modalBody" style="color:var(--text-sub); white-space:pre-line; font-size:0.95rem;"></p>
+    </div>
+  </div>
+
+  <!-- フッター -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <img src="images/logo.png" alt="冪" style="height:32px; width:auto; object-fit:contain; mix-blend-mode:multiply;" onerror="this.onerror=null; this.src=createFallbackLogo();" />
+            <strong class="mincho" style="font-size:1.2rem; letter-spacing:0.08em;">冪（べき）</strong>
+          </div>
+          <p style="color:var(--text-sub); font-size:0.86rem; max-width:340px;">
+            直線的な成長を、超えていけ。<br />
+            「冪」のクリエイティブで、未来を動かす。
+          </p>
+        </div>
+        <div>
+          <h4 style="margin-bottom:12px; font-size:0.9rem;">ページ案内</h4>
+          <ul class="footer-links">
+            <li><a href="#home" data-link="home">ホーム</a></li>
+            <li><a href="#about" data-link="about">概要・理念</a></li>
+            <li><a href="#news" data-link="news">ニュース</a></li>
+            <li><a href="#request" data-link="request">制作のご依頼</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-bottom:12px; font-size:0.9rem;">窓口</h4>
+          <ul class="footer-links">
+            <li><a href="#contact" data-link="contact">お問い合わせ</a></li>
+            <li><a href="#staff" data-link="staff">スタッフ専用</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <span>© 2025 冪（BEKI）Creative Group.</span>
+        <span class="mono">2ⁿ &amp; f(f(x))=f(x)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function createFallbackLogo() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="16" fill="#f7f6f2"/><text x="48" y="76" font-size="62" font-weight="800" text-anchor="middle" fill="#111315" font-family="serif">冪</text><text x="92" y="45" font-size="18" font-weight="600" text-anchor="middle" fill="#111315" font-family="serif">べ</text><text x="92" y="68" font-size="18" font-weight="600" text-anchor="middle" fill="#111315" font-family="serif">き</text><rect x="78" y="78" width="16" height="16" rx="2" fill="#b83a2b"/><text x="50" y="108" font-size="13" font-weight="600" letter-spacing="4" text-anchor="middle" fill="#111315" font-family="sans-serif">BEKI</text></svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    function createPlaceholderImg(label, color) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="#eeece6"/><path d="M 80 430 C 320 425, 580 370, 720 70" stroke="${color}" stroke-opacity="0.28" stroke-width="3" fill="none"/><text x="400" y="245" font-size="25" font-weight="700" text-anchor="middle" fill="#111315" font-family="serif">${label}</text><text x="400" y="280" font-size="12" text-anchor="middle" fill="#5f6368" font-family="monospace">IMAGE PLACEHOLDER</text></svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    const newsData = [
+      {
+        id: 1,
+        date: '2025.05.01',
+        category: '実績',
+        title: 'ココナラにて「ゴールドランク」を突破しました',
+        img: 'images/news-1.jpg',
+        excerpt: '丁寧なヒアリングと迅速・高品質な制作対応により、ゴールドランクを達成いたしました。',
+        body: 'いつもクリエイティブグループ「冪（べき）」をご利用いただきありがとうございます。\n\nこの度、メンバー全員の「迅速・丁寧・最高品質」の積み重ねにより、ココナラにてゴールドランクを突破いたしました。\n\n今後も動画制作、イラスト、SNS運用、プログラミングの掛け算で、クライアント様のビジネスに飛躍をお届けしてまいります。'
+      },
+      {
+        id: 2,
+        date: '2025.04.18',
+        category: 'リリース',
+        title: '「冪」公式Webサイトを公開しました',
+        img: 'images/news-2.jpg',
+        excerpt: '私たちの理念・提供サービスをまとめた公式ホームページを公開いたしました。',
+        body: 'クリエイティブ＆ITグループ「冪」の公式Webサイトを公開いたしました。\n\n動画編集や3Dモデリング、SNS運用代行、システム開発のご依頼から複合案件のお見積りまで、フォームよりスムーズにご相談いただけます。'
+      },
+      {
+        id: 3,
+        date: '2025.04.05',
+        category: 'お知らせ',
+        title: '動画×SNS×3Dの複合クリエイティブ支援を強化',
+        img: 'images/service-3d.jpg',
+        excerpt: '窓口一つで企画から動画・3D・運用・開発までを一貫してサポートする体制を拡充。',
+        body: '複数ジャンルを横断するご要望の増加に伴い、動画制作・3Dモデリング・SNS運用・システム導線設計を一貫して手がける支援体制をさらに強化いたしました。\n\nPremiere Pro / YMM4 / CapCut / Canva Proなど用途に応じた最適なツールを選定し、最短翌日納品から継続運用まで柔軟に対応いたします。'
+      }
+    ];
+
+    function renderNews(list, targetId) {
+      const container = document.getElementById(targetId);
+      container.innerHTML = '';
+      list.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'apple-card';
+        card.style.cursor = 'pointer';
+        card.innerHTML = `
+          <div class="media-box">
+            <img src="${item.img}" alt="${item.title}" onerror="this.onerror=null; this.src=createPlaceholderImg('${item.category}', '#16428c');" />
+          </div>
+          <div class="news-meta">
+            <span>${item.date}</span>
+            <span class="news-cat">${item.category}</span>
+          </div>
+          <h3 class="mincho" style="font-size:1.1rem; margin-bottom:8px;">${item.title}</h3>
+          <p style="color:var(--text-sub); font-size:0.88rem;">${item.excerpt}</p>
+        `;
+        card.addEventListener('click', () => openNewsModal(item));
+        container.appendChild(card);
+      });
+    }
+
+    renderNews(newsData.slice(0, 3), 'homeNewsGrid');
+    renderNews(newsData, 'newsListGrid');
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        renderNews(f === 'all' ? newsData : newsData.filter(n => n.category === f), 'newsListGrid');
+      });
+    });
+
+    const modal = document.getElementById('newsModal');
+    function openNewsModal(item) {
+      document.getElementById('modalMeta').innerHTML = `<span>${item.date}</span><span class="news-cat">${item.category}</span>`;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalImgBox').innerHTML = `<img src="${item.img}" alt="${item.title}" onerror="this.onerror=null; this.src=createPlaceholderImg('${item.category}', '#16428c');" />`;
+      document.getElementById('modalBody').textContent = item.body;
+      modal.classList.add('open');
+    }
+    document.getElementById('modalClose').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.08 });
+
+    function observeReveals() {
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+    observeReveals();
+
+    const validPages = ['home', 'about', 'news', 'contact', 'staff', 'request'];
+    function navigateTo(pageId) {
+      if (!validPages.includes(pageId)) pageId = 'home';
+      document.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      document.querySelectorAll('nav a[data-link]').forEach(a => {
+        a.classList.toggle('active', a.dataset.link === pageId);
+      });
+      document.getElementById('mainNav').classList.remove('open');
+      document.body.style.overflow = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(observeReveals, 50);
+    }
+
+    document.addEventListener('click', e => {
+      const link = e.target.closest('[data-link]');
+      if (link) {
+        e.preventDefault();
+        const target = link.dataset.link;
+        history.pushState(null, '', '#' + target);
+        navigateTo(target);
+      }
+    });
+    window.addEventListener('hashchange', () => navigateTo(location.hash.replace('#', '') || 'home'));
+    if (location.hash) navigateTo(location.hash.replace('#', ''));
+
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      const nav = document.getElementById('mainNav');
+      const isOpen = nav.classList.toggle('open');
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    document.getElementById('requestForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('requestAlert').style.display = 'block';
+    });
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('contactAlert').style.display = 'block';
+    });
+
+    document.getElementById('staffLoginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = document.getElementById('staffIdInput').value.trim() || 'メンバー';
+      const pass = document.getElementById('staffPassInput').value;
+      const err = document.getElementById('staffLoginError');
+      if (pass === 'beki2025') {
+        err.style.display = 'none';
+        document.getElementById('staffLoginCard').style.display = 'none';
+        document.getElementById('staffDashboard').style.display = 'block';
+        document.getElementById('staffWelcome').textContent = `ようこそ、${id} さん`;
+      } else {
+        err.style.display = 'block';
+      }
+    });
+
+    document.getElementById('staffLogoutBtn').addEventListener('click', () => {
+      document.getElementById('staffDashboard').style.display = 'none';
+      document.getElementById('staffLoginCard').style.display = 'block';
+      document.getElementById('staffPassInput').value = '';
+    });
+  </script>
+</body>
+</html>

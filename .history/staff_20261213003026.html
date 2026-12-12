@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>スタッフ専用ポータル | 冪（べき）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="冪 べき BEKI ロゴ" class="brand-logo" onerror="this.onerror=null; this.src=createFallbackLogo();" />
+        <div class="brand-title"><span class="brand-name">冪</span><span class="brand-en">BEKI</span></div>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="メニューを開く">
+        <svg class="picto" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="about.html">概要</a></li>
+          <li><a href="news.html">ニュース</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+          <li>
+            <a href="staff.html" class="nav-staff active">
+              <svg class="picto picto-sm" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              スタッフ専用
+            </a>
+          </li>
+          <li><a href="request.html" class="nav-cta">制作を依頼する</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-hero">
+      <div class="container">
+        <span class="eyebrow"><span class="hanko-dot"></span> STAFF ONLY</span>
+        <h1 class="section-title">スタッフ専用ポータル</h1>
+        <p class="section-lead">所属クリエイター・エンジニア向けの社内共有ページです。</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="container">
+        <div id="staffLoginCard" class="bento-card" style="max-width:440px; margin:0 auto; text-align:center;">
+          <img src="images/logo.png" alt="冪" style="width:72px; height:auto; margin:0 auto 12px; object-fit:contain; mix-blend-mode:multiply;" onerror="this.onerror=null; this.src=createFallbackLogo();" />
+          <h2 class="mincho" style="margin-bottom:8px;">メンバー認証</h2>
+          <p style="font-size:0.85rem; color:var(--text-sub); margin-bottom:20px;">
+            社内パスコードを入力してください。<br />
+            <span class="mono" style="color:var(--accent-ai);">(デモ用パス: beki2025)</span>
+          </p>
+          <form id="staffLoginForm">
+            <div class="form-group" style="text-align:left;">
+              <label>メンバー名（任意）</label>
+              <input type="text" id="staffIdInput" placeholder="例：永和" />
+            </div>
+            <div class="form-group" style="text-align:left;">
+              <label>パスコード</label>
+              <input type="password" id="staffPassInput" required placeholder="パスコード" />
+            </div>
+            <button type="submit" class="btn btn-dark" style="width:100%;">入る</button>
+            <div id="staffLoginError" class="alert-box alert-error">パスコードが正しくありません。</div>
+          </form>
+        </div>
+
+        <div id="staffDashboard" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:24px;">
+            <div>
+              <span class="eyebrow" style="margin-bottom:4px;"><span class="hanko-dot"></span> AUTHENTICATED</span>
+              <h2 class="mincho" id="staffWelcome">ようこそ</h2>
+            </div>
+            <button id="staffLogoutBtn" class="btn btn-outline">ログアウト</button>
+          </div>
+          <div class="grid-3">
+            <div class="apple-card">
+              <div class="picto-box"><svg class="picto" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h6"/></svg></div>
+              <h4>案件・進行ボード</h4>
+              <p style="color:var(--text-sub); font-size:0.86rem; margin:8px 0 16px;">担当案件のステータスと納期を確認します。</p>
+              <a href="#" class="btn btn-outline" style="width:100%; font-size:0.85rem;" onclick="alert('実運用時はNotion / Discord等のURLを設定してください。'); return false;">開く ↗</a>
+            </div>
+            <div class="apple-card">
+              <div class="picto-box"><svg class="picto" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+              <h4>ロゴ・素材ダウンロード</h4>
+              <p style="color:var(--text-sub); font-size:0.86rem; margin:8px 0 16px;">公式ロゴや提案資料テンプレートを取得します。</p>
+              <a href="images/logo.png" download class="btn btn-outline" style="width:100%; font-size:0.85rem;">logo.png を保存 ↓</a>
+            </div>
+            <div class="apple-card">
+              <div class="picto-box"><svg class="picto" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <h4>品質基準・規約</h4>
+              <p style="color:var(--text-sub); font-size:0.86rem; margin:8px 0 16px;">「冪等性」に基づく納品前チェックリスト。</p>
+              <a href="about.html" class="btn btn-outline" style="width:100%; font-size:0.85rem;">理念を確認</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <img src="images/logo.png" alt="冪" style="height:32px; width:auto; object-fit:contain; mix-blend-mode:multiply;" onerror="this.onerror=null; this.src=createFallbackLogo();" />
+            <strong class="mincho" style="font-size:1.2rem; letter-spacing:0.08em;">冪（べき）</strong>
+          </div>
+          <p style="color:var(--text-sub); font-size:0.86rem; max-width:340px;">直線的な成長を、超えていけ。<br />「冪」のクリエイティブで、未来を動かす。</p>
+        </div>
+        <div>
+          <h4 style="margin-bottom:12px; font-size:0.9rem;">ページ案内</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">ホーム</a></li>
+            <li><a href="about.html">概要・理念</a></li>
+            <li><a href="news.html">ニュース</a></li>
+            <li><a href="request.html">制作のご依頼</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-bottom:12px; font-size:0.9rem;">窓口</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html">お問い合わせ</a></li>
+            <li><a href="staff.html">スタッフ専用</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <span>© 2025 冪（BEKI）Creative Group.</span>
+        <span class="mono">2ⁿ &amp; f(f(x))=f(x)</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

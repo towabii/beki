@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>冪（べき）| 直線的な成長を、超えていけ。</title>
+  <meta name="description" content="指数関数的な成長（冪乗）と絶対的な信頼性（冪等性）を掲げるクリエイティブ＆ITエンジニアグループ「冪（べき）」。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="冪 べき BEKI ロゴ" class="brand-logo" onerror="this.onerror=null; this.src=createFallbackLogo();" />
+        <div class="brand-title">
+          <span class="brand-name">冪</span>
+          <span class="brand-en">BEKI</span>
+        </div>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="メニューを開く">
+        <svg class="picto" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="index.html" class="active">ホーム</a></li>
+          <li><a href="about.html">概要</a></li>
+          <li><a href="news.html">ニュース</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+          <li>
+            <a href="staff.html" class="nav-staff">
+              <svg class="picto picto-sm" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              スタッフ専用
+            </a>
+          </li>
+          <li><a href="request.html" class="nav-cta">制作を依頼する</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ヒーロー -->
+    <div class="hero">
+      <!-- 描かれる指数関数カーブSVG -->
+      <svg class="hero-curve-svg" viewBox="0 0 820 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="20" y1="312" x2="804" y2="312" stroke="#16428c" stroke-opacity="0.22" stroke-width="1.5" pathLength="1" class="curve-draw-sub"/>
+        <path d="M 796 306 L 806 312 L 796 318" stroke="#16428c" stroke-opacity="0.28" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="curve-node"/>
+        <path d="M 55 310 C 310 308, 610 278, 768 28" stroke="#16428c" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" pathLength="1" class="curve-draw"/>
+        <path d="M 110 311 C 350 309, 635 280, 776 42" stroke="#16428c" stroke-opacity="0.15" stroke-width="1.8" stroke-linecap="round" pathLength="1" class="curve-draw-sub"/>
+        <circle cx="534" cy="242" r="9" fill="#f7f6f2" stroke="#16428c" stroke-opacity="0.4" stroke-width="2.5" class="curve-node"/>
+      </svg>
+
+      <div class="container hero-layout">
+        <div class="hero-logo-wrap hero-anim hero-d1">
+          <img src="images/logo.png" alt="冪 べき BEKI" class="hero-logo-img" onerror="this.onerror=null; this.src=createFallbackLogo();" />
+        </div>
+
+        <div>
+          <div class="hero-badge hero-anim hero-d2">
+            <svg class="picto picto-sm" viewBox="0 0 24 24"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.8l-5.8 3.1 1.1-6.5L2.6 8.8l6.5-.9z"/></svg>
+            ココナラ ゴールドランク突破｜非法人チーム
+          </div>
+          <h1 class="hero-anim hero-d3"><span class="ai-char">直</span>線的な成長を、<br />超えていけ</h1>
+          <div class="hero-sub-catch hero-anim hero-d4"><span class="ai-char">「冪」</span>のクリエイティブで、未来を動かす。</div>
+          <p class="hero-desc hero-anim hero-d5">
+            常識にとらわれない若い感性と最新トレンド、そして論理的な技術力をひとつに。
+            動画制作・イラスト・SNS運用・3Dモデリング・プログラミングまでを一貫して手がけ、あなたのビジネスに「冪乗（2のn乗）」の進化をもたらします。
+          </p>
+          <div class="hero-actions hero-anim hero-d6">
+            <a href="request.html" class="btn btn-dark">制作・開発を依頼する →</a>
+            <a href="about.html" class="btn btn-outline">「冪」の理念と概要を見る</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 強みハイライト帯（スマホでは2×2） -->
+    <div class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item reveal">
+          <div class="trust-icon"><svg class="picto picto-sm" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <div><strong>最短翌日納品</strong><span>スピードと丁寧さを両立</span></div>
+        </div>
+        <div class="trust-item reveal">
+          <div class="trust-icon"><svg class="picto picto-sm" viewBox="0 0 24 24"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.8l-5.8 3.1 1.1-6.5L2.6 8.8l6.5-.9z"/></svg></div>
+          <div><strong>ゴールドランク実績</strong><span>ココナラでの確かな評価</span></div>
+        </div>
+        <div class="trust-item reveal">
+          <div class="trust-icon"><svg class="picto picto-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div>
+          <div><strong>7分野ワンストップ</strong><span>複数スキルの掛け合わせ</span></div>
+        </div>
+        <div class="trust-item reveal">
+          <div class="trust-icon"><svg class="picto picto-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div><strong>高品質×適正価格</strong><span>無駄を省いたチーム運営</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bento Grid -->
+    <div class="section">
+      <div class="container">
+        <div class="section-header center reveal" style="margin-bottom: 40px;">
+          <span class="eyebrow"><span class="hanko-dot"></span> PHILOSOPHY &amp; STRENGTH</span>
+          <h2 class="section-title">「高品質」を「適正価格」で。<br />すべての依頼に、迅速・丁寧・最高品質を。</h2>
+          <p class="section-lead">才能あるクリエイターが輝くチーム体制と無駄を省いた運営により、他社には真似できないスピードとコストパフォーマンスを実現します。</p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento-card bento-ai-tint span-7 reveal">
+            <div class="picto-box"><svg class="picto" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+            <div class="mono" style="font-size:0.75rem; color:var(--accent-ai); font-weight:600; margin-bottom:6px;">01 / EXPONENTIAL GROWTH — 2ⁿ</div>
+            <h3 class="mincho" style="font-size:1.4rem; margin-bottom:10px;">指数関数的な成長の実現</h3>
+            <p style="color:var(--text-sub); font-size:0.93rem;">数学における「冪乗（1, 2, 4, 8, 16, 32…）」のように、ある地点から爆発的なカーブを描いて進化する。ITシステムとクリエイティブの力で、クライアント様のビジネスと社会を指数関数的に飛躍させます。</p>
+          </div>
+
+          <div class="bento-card bento-sumi span-5 reveal">
+            <div class="picto-box sumi-picto-box"><svg class="picto" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+            <div class="mono" style="font-size:0.75rem; color:#9ea3ab; margin-bottom:6px;">02 / SPEED &amp; VALUE</div>
+            <h3 class="mincho" style="font-size:1.35rem; margin-bottom:10px;">圧倒的なスピードとコスパ</h3>
+            <p class="sub" style="font-size:0.92rem;">チーム体制の効率化と法人コストを省いた機動的な運営により、最短翌日納品も可能なスピードとリーズナブルな価格設定を両立しています。</p>
+          </div>
+
+          <div class="bento-card span-5 reveal">
+            <div class="picto-box"><svg class="picto" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <div class="mono" style="font-size:0.75rem; color:var(--accent-ai); font-weight:600; margin-bottom:6px;">03 / IDEMPOTENCE — f(f(x)) = f(x)</div>
+            <h3 class="mincho" style="font-size:1.35rem; margin-bottom:10px;">絶対的な安定性「冪等性」</h3>
+            <p style="color:var(--text-sub); font-size:0.92rem;">同じ操作を繰り返しても必ず同じ結果が返る「冪等性」。常に100%バグなく、絶対にブレない信頼性を担保するエンジニア集団のプライドです。</p>
+          </div>
+
+          <div class="bento-card span-7 reveal">
+            <div class="picto-box"><svg class="picto" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div>
+            <div class="mono" style="font-size:0.75rem; color:var(--accent-ai); font-weight:600; margin-bottom:6px;">04 / ONE-STOP CREATIVE</div>
+            <h3 class="mincho" style="font-size:1.35rem; margin-bottom:10px;">多彩な専門性を、窓口ひとつで。</h3>
+            <p style="color:var(--text-sub); font-size:0.93rem;">動画編集、イラスト、SNS運用、3Dモデリング、プログラミングまで各分野のプロが結集。単体業務から「動画×SNS×3D」などの複合案件まで一貫して対応します。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 提供クリエイティブ -->
+    <div class="section section-sumi">
+      <div class="container">
+        <div class="reveal" style="margin-bottom: 38px;">
+          <span class="eyebrow" style="color:#d1d5db;"><span class="hanko-dot"></span> SERVICES</span>
+          <h2 class="section-title" style="color:#fff;">提供可能な「冪」のクリエイティブ</h2>
+          <p class="sub-text" style="max-width:640px;">複数のスキルを掛け合わせることで、ターゲットの感情を動かし、ビジネスに飛躍をもたらす表現を実現します。</p>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 20px;">
+          <div class="apple-card reveal" style="background:var(--bg-sumi-card); border-color:var(--border-sumi); color:#fff;">
+            <div class="media-box"><img src="images/service-video.jpg" alt="動画制作全般" onerror="this.onerror=null; this.src=createPlaceholderImg('VIDEO PRODUCTION', '#16428c');" /></div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <svg class="picto" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg>
+              <h3 class="mincho" style="font-size:1.15rem;">動画制作・編集全般</h3>
+            </div>
+            <p class="sub-text" style="font-size:0.88rem;">YouTube編集からPV制作、企画・撮影・構成まで。視覚効果を最大化するプロの編集でターゲットの心を動かします。</p>
+          </div>
+
+          <div class="apple-card reveal" style="background:var(--bg-sumi-card); border-color:var(--border-sumi); color:#fff;">
+            <div class="media-box"><img src="images/service-illust.jpg" alt="イラスト・ブランドデザイン" onerror="this.onerror=null; this.src=createPlaceholderImg('ILLUSTRATION & BRAND', '#16428c');" /></div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <svg class="picto" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
+              <h3 class="mincho" style="font-size:1.15rem;">イラスト・ブランドデザイン</h3>
+            </div>
+            <p class="sub-text" style="font-size:0.88rem;">MVイラスト、アイコン制作、ロゴデザイン、アニメ風画像制作まで。あなたの世界観を鮮やかに描き出します。</p>
+          </div>
+
+          <div class="apple-card reveal" style="background:var(--bg-sumi-card); border-color:var(--border-sumi); color:#fff;">
+            <div class="media-box"><img src="images/service-3d.jpg" alt="3Dモデリング" onerror="this.onerror=null; this.src=createPlaceholderImg('3D MODELING', '#16428c');" /></div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <svg class="picto" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><path d="M12 22V12"/><path d="M21 7l-9 5-9-5"/></svg>
+              <h3 class="mincho" style="font-size:1.15rem;">3Dモデリング</h3>
+            </div>
+            <p class="sub-text" style="font-size:0.88rem;">メタバースや次世代コンテンツに対応する立体造形を制作。映像やWebとの複合表現も得意としています。</p>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="sumi-card reveal">
+            <div class="picto-box sumi-picto-box"><svg class="picto" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></div>
+            <h4 style="margin-bottom:6px;">SNS運用代行</h4>
+            <p class="sub-text" style="font-size:0.84rem;">アルゴリズムを意識した戦略的運用と素材制作でファンを増やします。</p>
+          </div>
+          <div class="sumi-card reveal">
+            <div class="picto-box sumi-picto-box"><svg class="picto" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg></div>
+            <h4 style="margin-bottom:6px;">配信サポート</h4>
+            <p class="sub-text" style="font-size:0.84rem;">機材選定から当日のオペレーションまで一括支援します。</p>
+          </div>
+          <div class="sumi-card reveal">
+            <div class="picto-box sumi-picto-box"><svg class="picto" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+            <h4 style="margin-bottom:6px;">マルチツール</h4>
+            <p class="sub-text" style="font-size:0.84rem;">YMM4 / CapCut / Canva / Premiere Pro を最適に駆使。</p>
+          </div>
+          <div class="sumi-card reveal">
+            <div class="picto-box sumi-picto-box"><svg class="picto" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+            <h4 style="margin-bottom:6px;">プログラミング</h4>
+            <p class="sub-text" style="font-size:0.84rem;">論理的で効率的なシステム・導線設計で堅牢に実装します。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 最新情報 -->
+    <div class="section">
+      <div class="container">
+        <div class="reveal" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; margin-bottom:28px;">
+          <div>
+            <span class="eyebrow"><span class="hanko-dot"></span> LATEST NEWS</span>
+            <h2 class="section-title" style="margin-bottom:0;">最新情報</h2>
+          </div>
+          <a href="news.html" class="btn btn-outline">ニュース一覧を見る →</a>
+        </div>
+        <div id="homeNewsGrid" class="grid-3"></div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="container">
+      <div class="bento-card bento-ai-tint center reveal" style="padding: 48px 22px;">
+        <span class="eyebrow"><span class="hanko-dot"></span> CONTACT &amp; ORDER</span>
+        <h2 class="section-title">あなたのビジネスに、<br />テクノロジーとクリエイティブの「冪」の進化を。</h2>
+        <p class="section-lead" style="margin-bottom: 26px;">ご依頼・ご相談はお気軽にどうぞ。企画からデザイン、動画、実装までワンストップで伴走します。</p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="request.html" class="btn btn-ai">制作を依頼する</a>
+          <a href="contact.html" class="btn btn-outline">まずは相談・問い合わせ</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ニュース詳細モーダル -->
+  <div id="newsModal" class="modal-backdrop">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="news-meta" id="modalMeta"></div>
+      <h2 class="mincho" id="modalTitle" style="margin-bottom:16px; font-size:1.45rem;"></h2>
+      <div class="media-box" id="modalImgBox"></div>
+      <p id="modalBody" style="color:var(--text-sub); white-space:pre-line; font-size:0.95rem;"></p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <img src="images/logo.png" alt="冪" style="height:32px; width:auto; object-fit:contain; mix-blend-mode:multiply;" onerror="this.onerror=null; this.src=createFallbackLogo();" />
+            <strong class="mincho" style="font-size:1.2rem; letter-spacing:0.08em;">冪（べき）</strong>
+          </div>
+          <p style="color:var(--text-sub); font-size:0.86rem; max-width:340px;">直線的な成長を、超えていけ。<br />「冪」のクリエイティブで、未来を動かす。</p>
+        </div>
+        <div>
+          <h4 style="margin-bottom:12px; font-size:0.9rem;">ページ案内</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">ホーム</a></li>
+            <li><a href="about.html">概要・理念</a></li>
+            <li><a href="news.html">ニュース</a></li>
+            <li><a href="request.html">制作のご依頼</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-bottom:12px; font-size:0.9rem;">窓口</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html">お問い合わせ</a></li>
+            <li><a href="staff.html">スタッフ専用</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <span>© 2025 冪（BEKI）Creative Group.</span>
+        <span class="mono">2ⁿ &amp; f(f(x))=f(x)</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
